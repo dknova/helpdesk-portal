@@ -1,0 +1,394 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HELPDESK</title>
+    <meta
+      name="claude:search"
+      content="A helpdesk and ticketing portal demo with a 3D ticket pipeline. Visitors submit a ticket, track its status, view a dashboard and search help articles."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/reveal.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <i></i><i></i
+      ><svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M-50 190 C260 60 520 330 820 200 S1260 90 1500 230" />
+        <path
+          class="run r0"
+          d="M-50 190 C260 60 520 330 820 200 S1260 90 1500 230"
+          pathLength="100"
+        />
+        <path d="M-50 470 C220 560 480 340 760 450 S1220 600 1500 420" />
+        <path
+          class="run r1"
+          d="M-50 470 C220 560 480 340 760 450 S1220 600 1500 420"
+          pathLength="100"
+        />
+        <path d="M-50 730 C300 620 600 830 900 690 S1300 620 1500 760" />
+        <path
+          class="run r2"
+          d="M-50 730 C300 620 600 830 900 690 S1300 620 1500 760"
+          pathLength="100"
+        />
+      </svg>
+    </div>
+    <header class="top">
+      <a class="logo" href="#home"><i></i>HELPDESK</a
+      ><button
+        id="menu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="links"
+      >
+        Menu
+      </button>
+      <nav id="links">
+        <a href="#home">Home</a><a href="#dashboard">Dashboard</a
+        ><a href="#submit">Submit Ticket</a><a href="#track">Track Ticket</a
+        ><a href="#kb">Knowledge Base</a><a href="#contact">Contact</a
+        ><a class="btn" href="#contact">Get Support</a>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="float f1" aria-hidden="true">
+          <small>HD-1248 A· High</small><b>Cannot sign in to portal</b
+          ><span>Under Investigation</span>
+        </div>
+        <div class="float f2" aria-hidden="true">
+          <small>Ticket health</small><b>198 resolved</b
+          ><span>out of 248 sample tickets</span>
+        </div>
+        <p class="eye">Support That Moves Work Forward.</p>
+        <h1>Every Request <em>One Connected</em> Support Experience</h1>
+        <p>
+          Manage support requests, resolve technical issues, and stay informed
+          with a centralized helpdesk platform designed to make every
+          interaction faster, simpler, and more transparent.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#submit">Submit a Ticket</a
+          ><a class="btn alt" href="#track">Track My Request</a>
+        </div>
+        <ul class="perks">
+          <li>Instant ticket ID</li>
+          <li>Clear status at every step</li>
+          <li>Self-service help articles</li>
+        </ul>
+        <div
+          id="stage"
+          role="img"
+          aria-label="A ticket travels from creation to completion"
+        >
+          <span id="caption">Loading pipeline</span>
+        </div>
+        <ol id="steps">
+          <li>
+            <b>Ticket Created</b
+            ><small>You send the request and get an ID.</small>
+          </li>
+          <li>
+            <b>Request Received</b
+            ><small>It is logged and checked for details.</small>
+          </li>
+          <li><b>Assigned</b><small>The right team takes ownership.</small></li>
+          <li>
+            <b>In Progress</b
+            ><small>An agent investigates and updates you.</small>
+          </li>
+          <li>
+            <b>Resolution</b><small>A fix or answer is shared with you.</small>
+          </li>
+          <li><b>Completed</b><small>The ticket is closed.</small></li>
+        </ol>
+        <ul class="chips">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" /></svg
+            >24/7 Support Access<small>Submit a ticket at any hour.</small>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h4l3-8 4 16 3-8h4" /></svg
+            >Real-Time Ticket Tracking<small
+              >Follow status, priority and owner.</small
+            >
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg
+            >Centralized Request Management<small
+              >Every request and update in one place.</small
+            >
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path
+                d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 7M18 14c2 1 3 3 3 6"
+              /></svg
+            >Expert Support Teams<small
+              >Technical, IT, billing and account help.</small
+            >
+          </li>
+        </ul>
+      </section>
+      <section id="dashboard">
+        <h2>Your Support Organized in One Place</h2>
+        <p>
+          Monitor open requests and access important ticket updates from a
+          single dashboard.
+        </p>
+        <div id="kpis"></div>
+        <div class="pass">
+          <div class="notch">
+            <div class="stub">
+              <strong id="total"></strong><span>tickets in all</span>
+            </div>
+            <div class="body">
+              <h3>Where they are now</h3>
+              <div id="split"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dgrid">
+          <div>
+            <h3>Recent ticket activity</h3>
+            <div id="recent"></div>
+          </div>
+          <div class="side">
+            <div class="panel">
+              <h3>Priority mix</h3>
+              <ul id="prio"></ul>
+            </div>
+            <div class="panel">
+              <h3>Who is handling what</h3>
+              <ul id="team"></ul>
+            </div>
+            <small
+              >Panels cover the individual tickets listed under Track
+              Ticket.</small
+            >
+          </div>
+        </div>
+        <nav class="quick" aria-label="Dashboard actions">
+          <a href="#submit"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" /></svg
+            ><b>Create New Ticket</b><small>Tell us what went wrong</small></a
+          ><a href="#track"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+              /></svg
+            ><b>View All Tickets</b><small>Check status and owner</small></a
+          ><a href="#kb"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13"
+              /></svg
+            ><b>Browse Knowledge Base</b><small>Find answers yourself</small></a
+          ><a href="#contact"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H9l-5 4z" /></svg
+            ><b>Contact Support</b><small>Email or call the team</small></a
+          >
+        </nav>
+      </section>
+      <section id="submit">
+        <h2>Tell Us What You Need Help With.</h2>
+        <p>
+          Our support team will review your request and assign it to the
+          appropriate department.
+        </p>
+        <div class="compose">
+          <div class="live">
+            <small>Your ticket preview</small><strong id="pv-id"></strong
+            ><b id="pv-subject"></b>
+            <dl>
+              <dt>From</dt>
+              <dd id="pv-name"></dd>
+              <dt>Department</dt>
+              <dd id="pv-dept"></dd>
+              <dt>Category</dt>
+              <dd id="pv-cat"></dd>
+              <dt>Priority</dt>
+              <dd id="pv-priority"></dd>
+            </dl>
+          </div>
+          <form id="form">
+            <label>Full Name<input name="name" required /></label
+            ><label
+              >Email Address<input name="email" type="email" required
+            /></label>
+            <label class="wide"
+              >Subject<input name="subject" required maxlength="90"
+            /></label>
+            <label
+              >Department<select name="dept" required>
+                <option value="">Select</option>
+                <option>Technical Support</option>
+                <option>IT Operations</option>
+                <option>Billing &amp; Payments</option>
+                <option>Account Management</option>
+                <option>General Enquiries</option>
+              </select></label
+            >
+            <label
+              >Issue Category<select name="cat" required>
+                <option value="">Select</option>
+                <option>Account &amp; Access</option>
+                <option>Technical Issue</option>
+                <option>Billing</option>
+                <option>System Guidance</option>
+                <option>Other</option>
+              </select></label
+            >
+            <fieldset class="wide">
+              <legend>Priority</legend>
+              <label
+                ><input type="radio" name="priority" value="Low" /><span
+                  >Low</span
+                ></label
+              ><label
+                ><input
+                  type="radio"
+                  name="priority"
+                  value="Medium"
+                  checked
+                /><span>Medium</span></label
+              ><label
+                ><input type="radio" name="priority" value="High" /><span
+                  >High</span
+                ></label
+              ><label
+                ><input type="radio" name="priority" value="Urgent" /><span
+                  >Urgent</span
+                ></label
+              >
+            </fieldset>
+            <label>Attachments<input type="file" name="file" multiple /></label>
+            <label class="wide"
+              >Description<textarea name="desc" rows="4" required></textarea>
+            </label>
+            <button class="btn wide">Submit Support Request</button>
+            <p class="wide" id="msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+      <section id="track">
+        <h2>Stay Updated at Every Step.</h2>
+        <p>Follow your requests from submission to resolution.</p>
+        <label
+          >Find by ticket ID or subject<input
+            id="find"
+            type="search"
+            placeholder="HD-1248"
+        /></label>
+        <div class="two">
+          <div class="card" id="list"></div>
+          <div class="card" id="detail"></div>
+        </div>
+      </section>
+      <section id="kb">
+        <h2>Find Answers Before You Need to Ask.</h2>
+        <p>Guides and answers to resolve common issues yourself.</p>
+        <label>Search articles<input id="q" type="search" /></label>
+        <div class="kbx">
+          <div id="articles"></div>
+          <article id="reader" aria-live="polite"></article>
+        </div>
+        <p id="none" hidden>
+          No articles match. <a href="#submit">Submit a ticket</a> instead.
+        </p>
+        <a class="btn" href="#kb" id="all">Explore Help Center</a>
+      </section>
+      <section id="contact">
+        <h2>We're Here to Help You Move Forward.</h2>
+        <p>Connect with our support team through the channel that suits you.</p>
+        <div class="hub">
+          <div class="lines">
+            <a href="mailto:support@helpdesk.com"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg
+              ><span><small>Email us</small><b>support@helpdesk.com</b></span
+              ><em>Email Support →</em></a
+            >
+            <a href="tel:+918045678900"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"
+                /></svg
+              ><span><small>Call us</small><b>+91 80 4567 8900</b></span
+              ><em>Call now →</em></a
+            >
+          </div>
+          <div class="board">
+            <small>Working hours</small>
+            <h3>Monday to Saturday</h3>
+            <ol id="week" aria-hidden="true"></ol>
+            <p id="today">Support team works Monday to Saturday.</p>
+            <p class="always"><b>24/7</b> ticket submission</p>
+          </div>
+        </div>
+        <nav class="routes" aria-label="More ways to get help">
+          <a href="#submit"
+            ><small>Something new?</small><b>Submit a Ticket</b></a
+          ><a href="#track"
+            ><small>Already raised it?</small><b>Track Existing Request</b></a
+          ><a href="#kb"
+            ><small>Fix it yourself</small><b>Browse Help Articles</b></a
+          >
+        </nav>
+      </section>
+      <footer class="site">
+        <div class="frow">
+          <b class="brand">HELPDESK</b>
+          <nav aria-label="Footer">
+            <a href="#home">Home</a><a href="#submit">Submit Ticket</a
+            ><a href="#track">Track Ticket</a><a href="#kb">Knowledge Base</a
+            ><a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="frow fine">
+          <div>
+            <details>
+              <summary>Privacy Policy</summary>
+              Policy text to be added. This demo keeps tickets only in your
+              browser.
+            </details>
+            <details>
+              <summary>Terms &amp; Conditions</summary>
+              Terms to be added.
+            </details>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/js/config/settings.js"></script>
+    <script src="/js/core/renderer.js"></script>
+    <script src="/js/core/scene.js"></script>
+    <script src="/js/core/camera.js"></script>
+    <script src="/js/core/lighting.js"></script>
+    <script src="/js/core/geometry.js"></script>
+    <script src="/js/core/pipeline.js"></script>
+    <script src="/js/core/animation.js"></script>
+    <script src="/js/core/cleanup.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/anim.js"></script>
+    <script src="/js/track.js"></script>
+    <script src="/js/reveal.js"></script>
+  </body>
+</html>

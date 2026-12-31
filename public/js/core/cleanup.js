@@ -1,0 +1,1 @@
+HD.dispose=(scene,renderer)=>{scene.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}});scene.userData.env&&scene.userData.env.dispose();renderer.dispose();renderer.domElement.remove()};

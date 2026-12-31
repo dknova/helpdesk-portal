@@ -1,0 +1,4 @@
+#split.wait>div{opacity:0;transform:translateY(40px)}
+#split>div{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+#split>div:nth-child(2){transition-delay:.18s}#split>div:nth-child(3){transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){#split.wait>div{opacity:1;transform:none}#split>div{transition:none}}
