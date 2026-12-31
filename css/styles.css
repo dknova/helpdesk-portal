@@ -2922,3 +2922,7 @@ footer.site {
 .motion #articles button:nth-child(n + 4) {
   animation-delay: 0.3s;
 }
+/* short windows: keep the pinned pipeline usable */
+@media(max-height:600px){#home.hero .flowpin #stage{min-height:120px}#home .flowpin #steps{margin-top:6px;gap:6px}#home .flowpin #steps li{padding:5px 8px}#home .flowpin #steps li::before,#home .flowpin #steps small{display:none}}
+/* full-width section backgrounds */
+main>section:not(.hero){max-width:none;padding-left:max(clamp(16px,4vw,48px),calc((100% - 1220px)/2 + 48px));padding-right:max(clamp(16px,4vw,48px),calc((100% - 1220px)/2 + 48px));border-image:none;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 20%,transparent),transparent 50%,color-mix(in srgb,var(--z) 20%,transparent))}

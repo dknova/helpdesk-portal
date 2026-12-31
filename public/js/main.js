@@ -467,8 +467,7 @@
       pin,
       cur = null;
     if (
-      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      innerHeight >= 560
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       track = el("div", "", "flowtrack");
       pin = el("div", "", "flowpin");
